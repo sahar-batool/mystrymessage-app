@@ -1,19 +1,52 @@
 'use client'
-import { useSession, signIn, signOut } from "next-auth/react"
-export default function Component() {
-  const { data: session } = useSession()
-  if (session) {
-    return (
-      <>
-        Signed in as {session.user.email} <br />
-        <button onClick={() => signOut()}>Sign out</button>
-      </>
-    )
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+import * as z from "zod"
+import Link from "next/link"
+import { useEffect, useState } from "react"
+import { useDebounceValue } from 'usehooks-ts'
+import { useToast } from "@/components/ui/use-toast"
+import { useRouter } from "next/navigation"
+import { signUpSchema } from "@/schemas/signUpSchema"
+import axios from "axios"
+
+const Page =() =>{
+  const [username, setUsername] = useState('')
+  const [usernameMessage, setUsernameMessage] = useState('')
+  const [isCheckingUsername, setIsCheckingUserName] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const debouncedUsername = useDebounceValue(username, 300)
+  const { toast } = useToast()
+  const router = useRouter()
+
+  //zod implementation
+  const form = useForm({
+    resolver: zodResolver(signUpSchema),
+    defaultValues:{
+      username: "",
+      email: "",
+      password: ""
+    }
+  })
+
+  useEffect(() =>{
+    const checkUsernameUniqueness = async() =>{
+      if(debouncedUsername){
+        setIsCheckingUserName(true)
+        setUsernameMessage('')
+        try {
+          const response = await axios.get(`/api/check-username-unique?username=${debouncedUsername}`)
+          setUsernameMessage(response.data.username)
+        } catch (error) {
+          
+        }
+
+    }
   }
-  return (
-    <>
-      Not signed in <br />
-      <button onClick={() => signIn()}>Sign in</button>
-    </>
+  }, [debouncedUsername])
+  return(
+    <div>page</div>
   )
 }
+
+export default Page;
