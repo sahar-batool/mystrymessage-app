@@ -1,5 +1,6 @@
 'use client';
 
+import { Suspense } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Field,
@@ -17,9 +18,9 @@ import { toast } from 'sonner';
 import * as z from 'zod';
 import { verifySchema } from '@/schemas/verifySchema';
 
-export default function VerifyAccount() {
+function VerifyAccountForm() {
   const router = useRouter();
-  const params = useParams() as { username: string };
+  const params = useParams<{ username: string }>();
 
   const form = useForm<z.infer<typeof verifySchema>>({
     resolver: zodResolver(verifySchema),
@@ -85,5 +86,19 @@ export default function VerifyAccount() {
         </form>
       </div>
     </div>
+  );
+}
+
+export default function VerifyAccount() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex justify-center items-center min-h-screen">
+          Loading...
+        </div>
+      }
+    >
+      <VerifyAccountForm />
+    </Suspense>
   );
 }
