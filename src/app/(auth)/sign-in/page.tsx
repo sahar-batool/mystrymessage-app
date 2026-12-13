@@ -47,7 +47,8 @@ export default function SignInForm() {
       }
     }
 
-    if (result?.url) {
+    if (result?.ok) {
+      toast.success('Signed in successfully');
       router.replace('/dashboard');
     }
   };
@@ -61,8 +62,9 @@ export default function SignInForm() {
           </h1>
           <p className="mb-4">Sign in to continue your secret conversations</p>
         </div>
-
+       
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          
           <FieldGroup>
             <Controller
               name="identifier"
@@ -105,7 +107,9 @@ export default function SignInForm() {
           <Button className="w-full" type="submit">
             Sign In
           </Button>
+           
         </form>
+        
 
         <div className="text-center mt-4">
           <p>
