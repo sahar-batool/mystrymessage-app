@@ -50,6 +50,7 @@ export default function SignInForm() {
     if (result?.ok) {
       toast.success('Signed in successfully');
       router.replace('/dashboard');
+      router.refresh();
     }
   };
 
