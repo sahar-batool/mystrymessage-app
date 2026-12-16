@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import axios, { AxiosError } from 'axios';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
@@ -34,7 +34,7 @@ const parseStringMessages = (messageString: string): string[] => {
 const initialMessageString =
   "What's your favorite movie?||Do you have any pets?||What's your dream job?";
 
-export default function SendMessage() {
+function SendMessageContent() {
   const params = useParams<{ username: string }>();
   const username = params.username;
 
@@ -83,7 +83,6 @@ export default function SendMessage() {
     setSuggestError(null);
     try {
       const response = await axios.post('/api/suggest-messages');
-      // Handles both plain string responses and { completion / message / text } JSON responses
       const text =
         typeof response.data === 'string'
           ? response.data
@@ -202,5 +201,19 @@ export default function SendMessage() {
         </Link>
       </div>
     </div>
+  );
+}
+
+export default function SendMessage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="container mx-auto my-8 p-6 bg-white rounded max-w-4xl text-center">
+          Loading profile...
+        </div>
+      }
+    >
+      <SendMessageContent />
+    </Suspense>
   );
 }
