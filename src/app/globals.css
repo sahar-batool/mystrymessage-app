@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@theme {
+  --color-pink-50: oklch(0.94 0.05 350);
+  --color-rose-50: oklch(0.95 0.045 10);
+  --color-purple-50: oklch(0.94 0.05 310);
+}
+
 :root {
   --radius: 1rem;
   --background: oklch(0.985 0.012 350);        /* very light pink */

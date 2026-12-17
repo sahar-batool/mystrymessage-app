@@ -8,7 +8,7 @@ export default function Navbar() {
   const { data: session } = useSession();
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-pink-100 bg-white/70 backdrop-blur-md">
+    <nav className="sticky top-0 z-50 border-b border-pink-200 bg-pink-100/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-bold text-primary">
           <MessageCircleHeart className="h-6 w-6" />

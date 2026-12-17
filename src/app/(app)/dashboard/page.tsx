@@ -166,12 +166,18 @@ function UserDashboard() {
               </span>
             </p>
           </div>
-          <Switch
-            {...register('accepMessages')}
-            checked={acceptMessages}
-            onCheckedChange={handleSwitchChange}
-            disabled={isSwitchLoading}
-          />
+                <Switch
+  {...register('accepMessages')}
+  checked={acceptMessages}
+  onCheckedChange={handleSwitchChange}
+  disabled={isSwitchLoading}
+  className="
+    border-2 border-pink-400
+    data-[checked]:bg-pink-500! data-[unchecked]:bg-pink-200!
+    data-[state=checked]:bg-pink-500! data-[state=unchecked]:bg-pink-200!
+    [&>span]:bg-white! [&>span]:shadow-md
+  "
+/>
         </div>
 
         {/* Messages header + refresh */}
