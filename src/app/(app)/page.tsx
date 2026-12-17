@@ -1,67 +1,47 @@
-'use client';
-
-import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Mail } from 'lucide-react'; // Assuming you have an icon for messages
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import Autoplay from 'embla-carousel-autoplay';
-import messages from '@/messages.json';
+import { EyeOff, ShieldCheck, Sparkles } from 'lucide-react';
 
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '@/components/ui/carousel';
+const features = [
+  { icon: EyeOff, title: 'Fully anonymous', text: 'Senders never reveal their identity.' },
+  { icon: ShieldCheck, title: 'You stay in control', text: 'Pause messages or delete any time.' },
+  { icon: Sparkles, title: 'AI suggestions', text: 'Get ideas so nobody gets stuck on what to write.' },
+];
 
 export default function Home() {
   return (
-    <>
-      {/* Main content */}
-      <main className="flex-grow flex flex-col items-center justify-center px-4 md:px-24 py-12 bg-gray-800 text-white">
-        <section className="text-center mb-8 md:mb-12">
-          <h1 className="text-3xl md:text-5xl font-bold">
-            Dive into the World of Anonymous Feedback
-          </h1>
-          <p className="mt-3 md:mt-4 text-base md:text-lg">
-            True Feedback - Where your identity remains a secret.
-          </p>
-        </section>
+    <main className="min-h-screen bg-gradient-to-br from-pink-50 via-rose-50 to-purple-50">
+      <section className="mx-auto max-w-3xl px-4 pb-16 pt-24 text-center">
+        <span className="rounded-full bg-pink-100 px-4 py-1 text-sm font-medium text-pink-600">
+          ✨ Honest feedback, gently delivered
+        </span>
+        <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-foreground md:text-6xl">
+          Hear what people <span className="text-primary">really</span> think
+        </h1>
+        <p className="mx-auto mt-5 max-w-xl text-muted-foreground">
+          Share your personal link and receive anonymous messages, questions, and compliments.
+        </p>
+        <div className="mt-8">
+          <Link href="/sign-up">
+            <Button size="lg" className="rounded-full px-8 shadow-lg shadow-pink-200">
+              Get Started
+            </Button>
+          </Link>
+        </div>
+      </section>
 
-        {/* Carousel for Messages */}
-        <Carousel
-          plugins={[Autoplay({ delay: 2000 })]}
-          className="w-full max-w-lg md:max-w-xl"
-        >
-          <CarouselContent>
-            {messages.map((message, index) => (
-              <CarouselItem key={index} className="p-4">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>{message.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex flex-col md:flex-row items-start space-y-2 md:space-y-0 md:space-x-4">
-                    <Mail className="flex-shrink-0" />
-                    <div>
-                      <p>{message.content}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {message.received}
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-        </Carousel>
-      </main>
-
-      {/* Footer */}
-      <footer className="text-center p-4 md:p-6 bg-gray-900 text-white">
-        © 2026 True Feedback. All rights reserved.
-      </footer>
-    </>
+      <section className="mx-auto grid max-w-5xl gap-5 px-4 pb-24 sm:grid-cols-3">
+        {features.map(({ icon: Icon, title, text }) => (
+          <div key={title}
+            className="rounded-2xl border border-pink-100 bg-white/80 p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-pink-100 text-primary">
+              <Icon className="h-6 w-6" />
+            </div>
+            <h3 className="font-semibold">{title}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+          </div>
+        ))}
+      </section>
+    </main>
   );
 }

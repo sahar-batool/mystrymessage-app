@@ -125,62 +125,99 @@ function UserDashboard() {
       description: 'Profile URL has been copied to clipboard.',
     });
   };
-
   return (
-    <div className="my-8 mx-4 md:mx-8 lg:mx-auto p-6 bg-white rounded w-full max-w-6xl">
-      <h1 className="text-4xl font-bold mb-4">User Dashboard</h1>
-
-      <div className="mb-4">
-        <h2 className="text-lg font-semibold mb-2">Copy Your Unique Link</h2>
-        <div className="flex items-center">
-          <input
-            type="text"
-            value={profileUrl}
-            disabled
-            className="input input-bordered w-full p-2 mr-2"
-          />
-          <Button onClick={copyToClipboard}>Copy</Button>
+    <div className="min-h-[calc(100vh-4rem)] bg-gradient-to-br from-pink-50 via-rose-50 to-purple-50 px-4 py-10">
+      <div className="mx-auto w-full max-w-5xl space-y-6">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+            Your Dashboard
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Share your link and see what people have to say 💌
+          </p>
         </div>
-      </div>
 
-      <div className="mb-4 flex items-center">
-        <Switch
-          {...register('accepMessages')}
-          checked={acceptMessages}
-          onCheckedChange={handleSwitchChange}
-          disabled={isSwitchLoading}
-        />
-        <span className="ml-2">
-          Accept Messages: {acceptMessages ? 'On' : 'Off'}
-        </span>
-      </div>
-      <Separator />
-
-      <Button
-        className="mt-4"
-        variant="outline"
-        onClick={(e) => {
-          e.preventDefault();
-          fetchMessages(true);
-        }}
-      >
-        {isLoading ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
-        ) : (
-          <RefreshCcw className="h-4 w-4" />
-        )}
-      </Button>
-      <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6">
-        {messages.length > 0 ? (
-          messages.map((message) => (
-            <MessageCard
-              key={String(message._id)}
-              message={message}
-              onMessageDelete={handleDeleteMessage}
+        {/* Unique link */}
+        <div className="rounded-2xl border border-pink-100 bg-white/80 p-5 shadow-sm backdrop-blur">
+          <h2 className="mb-3 text-sm font-semibold text-muted-foreground">
+            Your unique link
+          </h2>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <input
+              type="text"
+              value={profileUrl}
+              disabled
+              className="w-full rounded-xl border border-pink-100 bg-pink-50/60 px-3 py-2 text-sm text-foreground"
             />
-          ))
+            <Button onClick={copyToClipboard} className="rounded-xl px-6">
+              Copy
+            </Button>
+          </div>
+        </div>
+
+        {/* Accept messages */}
+        <div className="flex items-center justify-between rounded-2xl border border-pink-100 bg-white/80 p-5 shadow-sm backdrop-blur">
+          <div>
+            <p className="font-medium">Accept messages</p>
+            <p className="text-xs text-muted-foreground">
+              Currently{' '}
+              <span className="font-semibold text-primary">
+                {acceptMessages ? 'On' : 'Off'}
+              </span>
+            </p>
+          </div>
+          <Switch
+            {...register('accepMessages')}
+            checked={acceptMessages}
+            onCheckedChange={handleSwitchChange}
+            disabled={isSwitchLoading}
+          />
+        </div>
+
+        {/* Messages header + refresh */}
+        <div className="flex items-center justify-between pt-2">
+          <h2 className="text-xl font-semibold">
+            Messages{' '}
+            <span className="ml-1 rounded-full bg-pink-100 px-2.5 py-0.5 text-sm text-primary">
+              {messages.length}
+            </span>
+          </h2>
+          <Button
+            variant="outline"
+            size="icon"
+            className="rounded-full border-pink-200 hover:bg-pink-50"
+            onClick={(e) => {
+              e.preventDefault();
+              fetchMessages(true);
+            }}
+          >
+            {isLoading ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <RefreshCcw className="h-4 w-4" />
+            )}
+          </Button>
+        </div>
+
+        {/* Messages grid / empty state */}
+        {messages.length > 0 ? (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {messages.map((message) => (
+              <MessageCard
+                key={String(message._id)}
+                message={message}
+                onMessageDelete={handleDeleteMessage}
+              />
+            ))}
+          </div>
         ) : (
-          <p>No messages to display.</p>
+          <div className="rounded-2xl border border-dashed border-pink-200 bg-white/60 py-16 text-center">
+            <p className="text-4xl">💌</p>
+            <p className="mt-3 font-medium">No messages yet</p>
+            <p className="text-sm text-muted-foreground">
+              Share your link to start receiving messages.
+            </p>
+          </div>
         )}
       </div>
     </div>

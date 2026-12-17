@@ -48,41 +48,54 @@ export function MessageCard({ message, onMessageDelete }: MessageCardProps) {
     }
   };
 
-  return (
-    <Card className="card-bordered">
-      <CardHeader>
-        <div className="flex justify-between items-center">
-          <CardTitle>{message.content}</CardTitle>
+   return (
+    <Card className="group rounded-2xl border-pink-100 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md hover:shadow-pink-100">
+      <CardHeader className="space-y-3">
+        <div className="flex items-start justify-between gap-3">
+          <CardTitle className="break-words text-base font-medium leading-relaxed text-foreground">
+            {message.content}
+          </CardTitle>
+
           <AlertDialog>
             <AlertDialogTrigger
               render={
-                <Button variant="destructive" size="icon">
-                  <X className="w-5 h-5" />
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8 shrink-0 rounded-full text-pink-400 hover:bg-pink-50 hover:text-pink-600"
+                >
+                  <X className="h-4 w-4" />
                 </Button>
               }
             />
-            <AlertDialogContent>
+            <AlertDialogContent className="rounded-2xl border-pink-100">
               <AlertDialogHeader>
-                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                <AlertDialogTitle>Delete this message?</AlertDialogTitle>
                 <AlertDialogDescription>
                   This action cannot be undone. This will permanently delete
                   this message.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction onClick={handleDeleteConfirm}>
-                  Continue
+                <AlertDialogCancel className="rounded-full">
+                  Cancel
+                </AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={handleDeleteConfirm}
+                  className="rounded-full"
+                >
+                  Delete
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
         </div>
-        <div className="text-sm text-muted-foreground">
+
+        <div className="inline-flex w-fit items-center rounded-full bg-pink-50 px-3 py-1 text-xs text-muted-foreground">
           {dayjs(message.createdAt).format('MMM D, YYYY h:mm A')}
         </div>
       </CardHeader>
-      <CardContent></CardContent>
     </Card>
   );
 }
+export default MessageCard;

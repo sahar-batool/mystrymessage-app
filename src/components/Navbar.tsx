@@ -1,38 +1,36 @@
-'use client'
-
-import React from 'react';
+'use client';
 import Link from 'next/link';
 import { useSession, signOut } from 'next-auth/react';
-import { Button } from './ui/button';
-import { User } from 'next-auth';
+import { Button } from '@/components/ui/button';
+import { MessageCircleHeart } from 'lucide-react';
 
-function Navbar() {
+export default function Navbar() {
   const { data: session } = useSession();
-  const user : User = session?.user;
 
   return (
-    <nav className="p-4 md:p-6 shadow-md bg-gray-900 text-white">
-      <div className="container mx-auto flex flex-col md:flex-row justify-between items-center">
-        <a href="#" className="text-xl font-bold mb-4 md:mb-0">
-          True Feedback
-        </a>
+    <nav className="sticky top-0 z-50 border-b border-pink-100 bg-white/70 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+        <Link href="/" className="flex items-center gap-2 font-bold text-primary">
+          <MessageCircleHeart className="h-6 w-6" />
+          <span className="text-lg">True Feedback</span>
+        </Link>
+
         {session ? (
-          <>
-            <span className="mr-4">
-              Welcome, {user.username || user.email}
+          <div className="flex items-center gap-3">
+            <span className="hidden text-sm text-muted-foreground sm:block">
+              Hi, <span className="font-medium text-foreground">{session.user?.username || session.user?.email}</span>
             </span>
-            <Button onClick={() => signOut()} className="w-full md:w-auto bg-slate-100 text-black" variant='outline'>
+            <Button variant="outline" className="rounded-full border-pink-200 hover:bg-pink-50"
+              onClick={() => signOut({ callbackUrl: '/sign-in' })}>
               Logout
             </Button>
-          </>
+          </div>
         ) : (
           <Link href="/sign-in">
-            <Button className="w-full md:w-auto bg-slate-100 text-black" variant={'outline'}>Login</Button>
+            <Button className="rounded-full px-6">Login</Button>
           </Link>
         )}
       </div>
     </nav>
   );
 }
-
-export default Navbar;

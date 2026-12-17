@@ -88,105 +88,140 @@ const Page =() =>{
     }
 
   }
-  return(
-    <div className="flex justify-center items-center min-h-screen bg-gray-100">
-      <div className="w-full max-w-md p-8 space-y-8 bg-white rounded-lg shadow-md">
+    return (
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-pink-50 via-rose-50 to-purple-50 px-4 py-10">
+      <div className="w-full max-w-md space-y-8 rounded-3xl border border-pink-100 bg-white/80 p-8 shadow-xl backdrop-blur">
+        {/* Heading */}
         <div className="text-center">
-          <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl mb-6">Join Mystry Message</h1>
-          <p className="mb-4">Sign up to start your anonymous adventure</p>
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-pink-100 text-2xl">
+            ✨
+          </div>
+          <h1 className="text-3xl font-bold tracking-tight">
+            Join Mystry Message
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Sign up to start your anonymous adventure
+          </p>
         </div>
+
+        {/* Form */}
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-  <FieldGroup>
-    {/* Username Field */}
-    <Controller
-      name="username"
-      control={form.control}
-      render={({ field, fieldState }) => (
-        <Field data-invalid={fieldState.invalid}>
-          <FieldLabel htmlFor="username">Username</FieldLabel>
-          <Input
-            {...field}
-            id="username"
-            placeholder="username"
-            aria-invalid={fieldState.invalid}
-            onChange={(e) => {
-              field.onChange(e)
-              setUsername(e.target.value)
-            }}
-          />
-          {isCheckingUsername && <Loader2 className="h-4 w-4 animate-spin" />}
-          {usernameMessage && (
-            <p
-              className={`text-sm ${
-                usernameMessage === "Username is unique"
-                  ? "text-green-500"
-                  : "text-red-500"
-              }`}
-            >
-              {usernameMessage}
-            </p>
-          )}
-          {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-        </Field>
-      )}
-    />
+          <FieldGroup>
+            {/* Username Field */}
+            <Controller
+              name="username"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="username">Username</FieldLabel>
+                  <div className="relative">
+                    <Input
+                      {...field}
+                      id="username"
+                      placeholder="yourname"
+                      className="h-11 rounded-xl border-pink-200 bg-white pr-10 focus-visible:ring-pink-300"
+                      aria-invalid={fieldState.invalid}
+                      onChange={(e) => {
+                        field.onChange(e);
+                        setUsername(e.target.value);
+                      }}
+                    />
+                    {isCheckingUsername && (
+                      <Loader2 className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-primary" />
+                    )}
+                  </div>
+                  {usernameMessage && (
+                    <p
+                      className={`text-sm ${
+                        usernameMessage === 'Username is unique'
+                          ? 'text-emerald-500'
+                          : 'text-rose-500'
+                      }`}
+                    >
+                      {usernameMessage}
+                    </p>
+                  )}
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
 
+            {/* Email Field */}
+            <Controller
+              name="email"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="email">Email</FieldLabel>
+                  <Input
+                    {...field}
+                    id="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    className="h-11 rounded-xl border-pink-200 bg-white focus-visible:ring-pink-300"
+                    aria-invalid={fieldState.invalid}
+                  />
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
 
-    {/* Email Field */}
-    <Controller
-      name="email"
-      control={form.control}
-      render={({ field, fieldState }) => (
-        <Field data-invalid={fieldState.invalid}>
-          <FieldLabel htmlFor="email">Email</FieldLabel>
-          <Input
-            {...field}
-            id="email"
-            type="email"
-            placeholder="email"
-            aria-invalid={fieldState.invalid}
-          />
-          {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-        </Field>
-      )}
-    />
+            {/* Password Field */}
+            <Controller
+              name="password"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="password">Password</FieldLabel>
+                  <Input
+                    {...field}
+                    id="password"
+                    type="password"
+                    placeholder="••••••••"
+                    className="h-11 rounded-xl border-pink-200 bg-white focus-visible:ring-pink-300"
+                    aria-invalid={fieldState.invalid}
+                  />
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
+          </FieldGroup>
 
-    {/* Password Field */}
-    <Controller
-      name="password"
-      control={form.control}
-      render={({ field, fieldState }) => (
-        <Field data-invalid={fieldState.invalid}>
-          <FieldLabel htmlFor="password">Password</FieldLabel>
-          <Input
-            {...field}
-            id="password"
-            type="password"
-            placeholder="password"
-            aria-invalid={fieldState.invalid}
-          />
-          {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-        </Field>
-      )}
-    />
-  </FieldGroup>
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            className="h-11 w-full rounded-full shadow-lg shadow-pink-200"
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Please wait
+              </>
+            ) : (
+              'Sign Up'
+            )}
+          </Button>
+        </form>
 
-  <Button type="submit" disabled={isSubmitting}>
-    {isSubmitting ? (
-      <>
-        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-        Please wait
-      </>
-    ) : (
-      "SignUp"
-    )}
-  </Button>
-</form>
-
-
+        {/* Footer */}
+        <div className="text-center text-sm text-muted-foreground">
+          Already a member?{' '}
+          <Link
+            href="/sign-in"
+            className="font-semibold text-primary hover:underline"
+          >
+            Sign in
+          </Link>
+        </div>
       </div>
     </div>
-  )
+  );
 }
 
 export default Page;

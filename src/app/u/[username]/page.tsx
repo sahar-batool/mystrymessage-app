@@ -103,102 +103,123 @@ function SendMessageContent() {
       setIsSuggestLoading(false);
     }
   };
-
   return (
-    <div className="container mx-auto my-8 p-6 bg-white rounded max-w-4xl">
-      <h1 className="text-4xl font-bold mb-6 text-center">
-        Public Profile Link
-      </h1>
-
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-        <FieldGroup>
-          <Controller
-            name="content"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="content">
-                  Send Anonymous Message to @{username}
-                </FieldLabel>
-                <Textarea
-                  {...field}
-                  id="content"
-                  placeholder="Write your anonymous message here"
-                  className="resize-none"
-                  aria-invalid={fieldState.invalid}
-                />
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
-              </Field>
-            )}
-          />
-        </FieldGroup>
-
-        <div className="flex justify-center">
-          {isLoading ? (
-            <Button disabled>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Please wait
-            </Button>
-          ) : (
-            <Button type="submit" disabled={isLoading || !messageContent}>
-              Send It
-            </Button>
-          )}
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-rose-50 to-purple-50 px-4 py-12">
+      <div className="mx-auto w-full max-w-2xl space-y-8 rounded-3xl border border-pink-100 bg-white/80 p-6 shadow-xl backdrop-blur md:p-10">
+        {/* Heading */}
+        <div className="text-center">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-pink-100 text-2xl">
+            💌
+          </div>
+          <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+            Send an anonymous message
+          </h1>
+          <p className="mt-2 text-muted-foreground">
+            to <span className="font-semibold text-primary">@{username}</span>
+          </p>
         </div>
-      </form>
 
-      <div className="space-y-4 my-8">
-        <div className="space-y-2">
-          <Button
-            type="button"
-            onClick={fetchSuggestedMessages}
-            className="my-4"
-            disabled={isSuggestLoading}
-          >
-            {isSuggestLoading ? (
-              <>
+        {/* Form */}
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+          <FieldGroup>
+            <Controller
+              name="content"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="content" className="sr-only">
+                    Send Anonymous Message to @{username}
+                  </FieldLabel>
+                  <Textarea
+                    {...field}
+                    id="content"
+                    placeholder="Write something kind, honest, or curious..."
+                    className="min-h-36 resize-none rounded-2xl border-pink-200 bg-white p-4 focus-visible:ring-pink-300"
+                    aria-invalid={fieldState.invalid}
+                  />
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
+          </FieldGroup>
+
+          <p className="text-center text-xs text-muted-foreground">
+            🔒 Your identity is never revealed
+          </p>
+
+          <div className="flex justify-center">
+            {isLoading ? (
+              <Button disabled className="rounded-full px-10">
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Generating...
-              </>
+                Please wait
+              </Button>
             ) : (
-              'Suggest Messages'
+              <Button
+                type="submit"
+                disabled={isLoading || !messageContent}
+                className="rounded-full px-10 shadow-lg shadow-pink-200"
+              >
+                Send It
+              </Button>
             )}
-          </Button>
-          <p>Click on any message below to select it.</p>
-        </div>
+          </div>
+        </form>
 
-        <Card>
-          <CardHeader>
-            <h3 className="text-xl font-semibold">Messages</h3>
-          </CardHeader>
-          <CardContent className="flex flex-col space-y-4">
+        {/* Suggestions */}
+        <div className="space-y-4 border-t border-pink-100 pt-8">
+          <div className="flex flex-col items-center gap-2 text-center">
+            <p className="font-medium">Need some ideas?</p>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={fetchSuggestedMessages}
+              disabled={isSuggestLoading}
+              className="rounded-full border-purple-200 bg-purple-50 text-purple-700 hover:bg-purple-100"
+            >
+              {isSuggestLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Generating...
+                </>
+              ) : (
+                '✨ Suggest Messages'
+              )}
+            </Button>
+            <p className="text-xs text-muted-foreground">
+              Click on any message below to select it.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-2">
             {suggestError ? (
-              <p className="text-red-500">{suggestError}</p>
+              <p className="text-center text-sm text-red-500">{suggestError}</p>
             ) : (
               parseStringMessages(suggestedMessages).map((message, index) => (
-                <Button
+                <button
                   key={index}
                   type="button"
-                  variant="outline"
-                  className="mb-2 whitespace-normal h-auto text-left justify-start"
                   onClick={() => handleMessageClick(message)}
+                  className="rounded-2xl border border-purple-100 bg-purple-50/60 px-4 py-3 text-left text-sm text-purple-900 transition hover:-translate-y-0.5 hover:bg-purple-100 hover:shadow-sm"
                 >
                   {message}
-                </Button>
+                </button>
               ))
             )}
-          </CardContent>
-        </Card>
-      </div>
+          </div>
+        </div>
 
-      <Separator className="my-6" />
-      <div className="text-center">
-        <div className="mb-4">Get Your Message Board</div>
-        <Link href="/sign-up">
-          <Button>Create Your Account</Button>
-        </Link>
+        {/* Call to action */}
+        <div className="rounded-2xl bg-gradient-to-r from-pink-100 to-purple-100 p-6 text-center">
+          <p className="font-semibold">Want your own message board?</p>
+          <p className="mb-4 mt-1 text-sm text-muted-foreground">
+            Create a free account and get your own link.
+          </p>
+          <Link href="/sign-up">
+            <Button className="rounded-full px-8">Create Your Account</Button>
+          </Link>
+        </div>
       </div>
     </div>
   );
@@ -208,7 +229,8 @@ export default function SendMessage() {
   return (
     <Suspense
       fallback={
-        <div className="container mx-auto my-8 p-6 bg-white rounded max-w-4xl text-center">
+        <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-pink-50 via-rose-50 to-purple-50 text-muted-foreground">
+          <Loader2 className="mr-2 h-5 w-5 animate-spin" />
           Loading profile...
         </div>
       }
